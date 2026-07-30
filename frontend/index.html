@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Malicious URL Detector</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <h1>Malicious URL Detector</h1>
+            <p>Analyze URLs for Malicious Content using Classic Machine Learning Models</p>
+        </header>
+
+        <main class="main-content">
+            <div class="input-card">
+                <div class="form-group">
+                    <input type="text" id="urlInput" placeholder="Masukkan URL untuk diperiksa (e.g., https://malicious-site.com)" autocomplete="off">
+                    
+                    <!-- Informasi model statis, tanpa dropdown -->
+                    <div class="model-info-box">
+                        <span class="model-label">Model Used:</span>
+                        <span class="model-name"><b>Decision Tree Classifier (Accuracy: 85.66%)</b></span>
+                    </div>
+                </div>
+                <button id="analyzeBtn" onclick="analyzeURL()">Analyze URL</button>
+            </div>  
+
+            <div id="loader" class="loader-container hidden">
+                <div class="spinner"></div>
+                <p>Extracting & Analyzing lexial features...</p>
+            </div>
+
+            <div id="resultCard" class="result-card hidden">
+                <h3>Analysis Safety Result</h3>
+                <div class="result-badge" id="resultLabel"></div>
+                
+                <div class="confidence-section">
+                    <div class="confidence-header">
+                        <span>Confidence Score (<span id="modelUsedText">Decision Tree</span>)</span>
+                        <span id="confidenceValue">0%</span>
+                    </div>
+                    <div class="progress-bar-bg">
+                        <div id="confidenceBar" class="progress-bar-fill" style="width: 0%;"></div>
+                    </div>
+                </div>
+
+                <p id="resultRecommendation" class="recommendation-text"></p>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
