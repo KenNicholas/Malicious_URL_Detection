@@ -1,0 +1,1 @@
+While the live web application uses a lightweight Decision Tree model for fast inference, I have also trained and experimented with other models for this dataset, which are extra trees, KNeighbors, and Random Forest. You can explore the alternative models in my Hugging Face repository here: https://huggingface.co/Ken2707/URL_detect_models/tree/main
