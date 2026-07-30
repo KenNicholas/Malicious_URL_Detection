@@ -4,16 +4,14 @@ import os
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 sys.path.append(BASE_DIR)
 
-# 2. Lanjutkan import seperti biasa
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.staticfiles import StaticFiles
-from fastapi.responses import FileResponse
 from pydantic import BaseModel
 import joblib
 import numpy as np
 
-from features import extract_features 
+# Import features sekarang sudah aman
+from features import extract_features
 
 app = FastAPI(title="Malicious URL Detector API")
 
@@ -26,11 +24,14 @@ app.add_middleware(
 )
 
 models = {}
+
+MODEL_PATH = os.path.join(BASE_DIR, 'models', 'decision_tree_model.joblib')
+
 try:
-    models["decision_tree"] = joblib.load('models/decision_tree_model.joblib')
-    print("Model Decision Tree successfully loaded!")
+    models["decision_tree"] = joblib.load(MODEL_PATH)
+    print("Model berhasil dimuat dari:", MODEL_PATH)
 except Exception as e:
-    print(f"Error loading decision_tree model: {e}")
+    print(f"GAGAL load model: {e}")
 
 class URLRequest(BaseModel):
     url: str
@@ -50,7 +51,8 @@ async def analyze_url(request: URLRequest):
     
     active_model = models.get("decision_tree")
     if not active_model:
-        raise HTTPException(status_code=500, detail="Model Decision Tree not found in the server.")
+        # Biar ketahuan kalau file modelnya masih gagal dibaca
+        raise HTTPException(status_code=500, detail=f"Model tidak ditemukan di {MODEL_PATH}")
     
     try:
         input_data = extract_features(request.url)
@@ -66,13 +68,4 @@ async def analyze_url(request: URLRequest):
             "confidence": round(confidence, 2)
         }
     except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
-    
-if os.path.exists("frontend"):
-    app.mount("/css", StaticFiles(directory="frontend/css"), name="css")
-    app.mount("/js", StaticFiles(directory="frontend/js"), name="js")
-    app.mount("/assets", StaticFiles(directory="frontend/assets"), name="assets")
-
-    @app.get("/")
-    async def read_index():
-        return FileResponse("frontend/index.html")
+        raise HTTPException(status_code=500, detail=f"Error saat prediksi: {str(e)}")
