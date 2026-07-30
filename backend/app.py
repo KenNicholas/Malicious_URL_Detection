@@ -1,3 +1,10 @@
+import sys
+import os
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+sys.path.append(BASE_DIR)
+
+# 2. Lanjutkan import seperti biasa
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
@@ -5,9 +12,8 @@ from fastapi.responses import FileResponse
 from pydantic import BaseModel
 import joblib
 import numpy as np
-import os
 
-from features import extract_features
+from features import extract_features 
 
 app = FastAPI(title="Malicious URL Detector API")
 
@@ -19,7 +25,6 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# HANYA MEMUAT DECISION TREE
 models = {}
 try:
     models["decision_tree"] = joblib.load('models/decision_tree_model.joblib')
