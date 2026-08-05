@@ -6,6 +6,8 @@ Click this video link to watch the web application demo: https://drive.google.co
 
 Click this link to access live web application: https://malicious-url-detection-beta.vercel.app
 
+Web Application screenshots: 
+
 <img width="300" height="200" alt="Screenshot 2026-08-05 184648" src="https://github.com/user-attachments/assets/cea8dac8-f020-4b51-9544-438034f082dc" />
 <img width="300" height="200" alt="Screenshot 2026-08-05 184710" src="https://github.com/user-attachments/assets/ef9ec4eb-78b6-4f80-8cb2-851bd71585e6" />
 <img width="300" height="200" alt="image" src="https://github.com/user-attachments/assets/5cb364cf-f020-4f98-9e33-0209a11e8358" />
