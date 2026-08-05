@@ -1,3 +1,4 @@
+# 🔗 Malicious URL Detection
 Malicious URL Detection is a web application that analyzes and classifies URLs in real-time to detect cyber threats such as phishing and malware using a Decision Tree machine learning model. It classifies inputs into benign, defacement, phishing, or malware categories, providing users with a predictive confidence score and actionable safety recommendations.
 
 ## 📊 Dataset
