@@ -1,5 +1,11 @@
 Malicious URL Detection is a web application that analyzes and classifies URLs in real-time to detect cyber threats such as phishing and malware using a Decision Tree machine learning model. It classifies inputs into benign, defacement, phishing, or malware categories, providing users with a predictive confidence score and actionable safety recommendations.
 
+## 📊 Dataset
+This project uses the **Breast Ultrasound Images (BUSI)** dataset. 
+* **Source / Original Link:** [Kaggle - Breast Ultrasound Images Dataset](https://www.kaggle.com/datasets/aryashah2k/breast-ultrasound-images-dataset)
+* **Classes:** Normal, Benign, Malignant
+* **Preprocessing:** Images were resized to 224x224 pixels, normalized, and augmented with contrast adjustments.
+
 While the live web application uses a lightweight Decision Tree model for fast inference, I have also trained and experimented with other models for this dataset, which are extra trees, KNeighbors, and Random Forest. You can explore the alternative models in my Hugging Face repository here: https://huggingface.co/Ken2707/URL_detect_models/tree/main
 
 Click this video link to watch the web application demo: https://drive.google.com/file/d/1y5I3eMjf6TPd7ykSZJrC8bbQNDYH4PfA/view?usp=drive_link
