@@ -1,10 +1,15 @@
-Malicious URL Detection is a web application that analyzes and classifies URLs in real-time to detect cyber threats such as phishing and malware using a Decision Tree machine learning model. It classifies inputs into benign, defacement, phishing, or malware categories, providing users with a predictive confidence score and actionable safety recommendations.
+<img width="762" height="352" alt="image" src="https://github.com/user-attachments/assets/892421b7-4cbc-417e-a53a-d04ed3e6cac6" />Malicious URL Detection is a web application that analyzes and classifies URLs in real-time to detect cyber threats such as phishing and malware using a Decision Tree machine learning model. It classifies inputs into benign, defacement, phishing, or malware categories, providing users with a predictive confidence score and actionable safety recommendations.
 
 While the live web application uses a lightweight Decision Tree model for fast inference, I have also trained and experimented with other models for this dataset, which are extra trees, KNeighbors, and Random Forest. You can explore the alternative models in my Hugging Face repository here: https://huggingface.co/Ken2707/URL_detect_models/tree/main
 
 Click this video link to watch the web application demo: https://drive.google.com/file/d/1y5I3eMjf6TPd7ykSZJrC8bbQNDYH4PfA/view?usp=drive_link
 
 Click this link to access live web application: https://malicious-url-detection-beta.vercel.app
+
+<img width="1025" height="535" alt="Screenshot 2026-08-05 184648" src="https://github.com/user-attachments/assets/cea8dac8-f020-4b51-9544-438034f082dc" />
+<img width="1019" height="528" alt="Screenshot 2026-08-05 184710" src="https://github.com/user-attachments/assets/ef9ec4eb-78b6-4f80-8cb2-851bd71585e6" />
+<img width="762" height="352" alt="image" src="https://github.com/user-attachments/assets/5cb364cf-f020-4f98-9e33-0209a11e8358" />
+
 
 ## How to run locally
 
